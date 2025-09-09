@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Up Game Rahadi</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: #fff;
+      text-align: center;
+    }
+    header {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 15px;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 500px;
+      margin: 30px auto;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    label {
+      display: block;
+      margin: 15px 0 5px;
+      font-weight: bold;
+      text-align: left;
+    }
+    select, input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 10px;
+    }
+    button {
+      background: #ff6b6b;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      color: white;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #ff4757;
+      transform: scale(1.05);
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>💎 Top Up Game Rahadi 💎</header>
+
+  <div class="container">
+    <label for="game">Pilih Game</label>
+    <select id="game">
+      <option value="MLBB">Mobile Legends</option>
+      <option value="FF">Free Fire</option>
+      <option value="PUBG">PUBG Mobile</option>
+    </select>
+
+    <label for="id">Masukkan ID Player</label>
+    <input type="text" id="id" placeholder="Contoh: 123456789">
+
+    <label for="nominal">Pilih Nominal</label>
+    <select id="nominal">
+      <option value="50 Diamond">50 Diamond</option>
+      <option value="100 Diamond">100 Diamond</option>
+      <option value="500 Diamond">500 Diamond</option>
+      <option value="1000 Diamond">1000 Diamond</option>
+    </select>
+
+    <button onclick="topup()">Bayar Sekarang</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function topup() {
+      let game = document.getElementById("game").value;
+      let id = document.getElementById("id").value;
+      let nominal = document.getElementById("nominal").value;
+      let resultBox = document.getElementById("result");
+
+      if(id === "") {
+        alert("Mohon isi ID Player!");
+        return;
+      }
+
+      resultBox.style.display = "block";
+      resultBox.innerHTML = `
+        ✅ Top Up Berhasil
